@@ -2,11 +2,10 @@
 
 ## Direct Phone Download (GitHub Pages)
 
-This repository includes a mobile-ready GitHub Pages portal (`index.html`) and a ready-to-install `FLYING.apk` at the repository root.
+Open the download portal on your phone and tap **Download FLYING.apk**:
 
-### Enable the Download Page in GitHub (1-Time Check)
-1. Open your repository on GitHub and go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose either:
-   - **Deploy from a branch** (`main` / `/(root)`) — serves `index.html` and `FLYING.apk` immediately.
-   - **GitHub Actions** — automatically rebuilds a fresh `FLYING.apk` and updates the Pages site + `latest` Release on every push.
-3. Open your GitHub Pages URL on your Android phone and tap **Download FLYING.apk**.
+- **Download Page:** `https://prankrishnad163-max.github.io/Flying-/`
+
+### How GitHub Pages & APK Builds Work
+1. **GitHub Pages (`main` / root):** Serves `index.html`, `assets/flying-logo.png`, and `FLYING.apk` directly via GitHub's built-in Pages deployment.
+2. **GitHub Actions (`Build FLYING APK`):** Automatically builds a fresh `FLYING.apk` on every push and attaches it to the workflow artifacts and `latest` GitHub Release.

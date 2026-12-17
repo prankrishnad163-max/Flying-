@@ -1,4 +1,4 @@
-name: Build FLYING APK & Deploy Pages
+name: Build FLYING APK
 
 on:
   push:
@@ -9,15 +9,13 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "flying-pages-and-apk"
+  group: "flying-apk-build"
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build-apk:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -32,11 +30,27 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Restore debug keystore
-        run: base64 -d debug.keystore.base64 > debug.keystore
+      - name: Ensure debug keystore exists
+        run: |
+          if [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          elif [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
@@ -44,29 +58,14 @@ jobs:
       - name: Build FLYING Debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
 
-      - name: Prepare GitHub Pages site bundle
-        run: |
-          mkdir -p _site/assets
-          cp index.html _site/index.html
-          touch _site/.nojekyll
-          cp assets/flying-logo.png _site/assets/flying-logo.png
-          cp app/build/outputs/apk/debug/app-debug.apk _site/FLYING.apk
-          cp app/build/outputs/apk/debug/app-debug.apk FLYING.apk
+      - name: Prepare FLYING.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk FLYING.apk
 
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-        continue-on-error: true
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        continue-on-error: true
+      - name: Upload FLYING.apk workflow artifact
+        uses: actions/upload-artifact@v4
         with:
-          path: ./_site
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
+          name: FLYING-apk
+          path: FLYING.apk
 
       - name: Publish latest GitHub Release APK
         env:
