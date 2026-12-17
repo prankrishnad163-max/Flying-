@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_focus_session"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_start_focus_short"
+        android:shortcutLongLabel="@string/shortcut_start_focus_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.aistudio.regainkrishna.kr7x9m"
+            android:targetClass="com.example.MainActivity">
+            <extra android:name="route" android:value="timer_quick_start" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="check_today_focus"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_check_stats_short"
+        android:shortcutLongLabel="@string/shortcut_check_stats_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.aistudio.regainkrishna.kr7x9m"
+            android:targetClass="com.example.MainActivity">
+            <extra android:name="route" android:value="stats" />
+        </intent>
+    </shortcut>
+</shortcuts>

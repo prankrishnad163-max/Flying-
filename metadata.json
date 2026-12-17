@@ -1,0 +1,6 @@
+{
+  "name": "FLYING",
+  "description": "Privacy-first study timer, app/feed/website blocker, schedule planner, analytics dashboard, and live focus companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

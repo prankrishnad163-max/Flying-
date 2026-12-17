@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">FLYING</string>
+    <string name="accessibility_service_description">On-device distraction shield for FLYING: blocks distracting apps, short-video feeds (Reels/Shorts/Spotlight), and blocked study-mode websites. Screen content never leaves your device.</string>
+    <string name="device_admin_description">Optional Strict Mode protection to prevent accidental uninstall while a strict study session is active.</string>
+    <string name="shortcut_start_focus_short">Start Focus</string>
+    <string name="shortcut_start_focus_long">Start Focus Session</string>
+    <string name="shortcut_check_stats_short">Focus Time</string>
+    <string name="shortcut_check_stats_long">Check Today\'s Focus Time</string>
+</resources>

@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "An exam-focused or private friend study group for live co-studying.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Firebase Auth UID of group creator." },
+        "name": { "type": "string", "description": "Group display name." },
+        "examTag": { "type": "string", "description": "Target exam or category tag." },
+        "joinCode": { "type": "string", "description": "Short alphanumeric join code." },
+        "privateGroup": { "type": "boolean", "description": "Whether the group is invite-only." },
+        "memberCount": { "type": "integer", "description": "Total number of group members." },
+        "memberUids": { "type": "array", "description": "Bounded list of member UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["ownerUid", "name", "examTag", "joinCode", "privateGroup", "memberCount", "memberUids", "createdAt", "updatedAt"]
+    },
+    "GroupInvite": {
+      "title": "GroupInvite",
+      "description": "Invite code lookup entry mapping a join code to a study group ID.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Target StudyGroup document ID." },
+        "ownerUid": { "type": "string", "description": "Owner UID who created the invite." },
+        "name": { "type": "string", "description": "Group display name." },
+        "examTag": { "type": "string", "description": "Target exam tag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["groupId", "ownerUid", "name", "examTag", "createdAt"]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Live study status of a participant inside a StudyGroup focus room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated UID of the participant." },
+        "groupId": { "type": "string", "description": "Parent StudyGroup document ID." },
+        "displayName": { "type": "string", "description": "Participant display name." },
+        "subjectTag": { "type": "string", "description": "Current subject tag being studied." },
+        "focusing": { "type": "boolean", "description": "Whether the participant is actively focusing." },
+        "focusStartedAtMs": { "type": "integer", "description": "Epoch milliseconds when current focus began." },
+        "targetMinutes": { "type": "integer", "description": "Target duration in minutes." },
+        "streakDays": { "type": "integer", "description": "Current consistency streak in days." },
+        "publicGroup": { "type": "boolean", "description": "Denormalized visibility from parent StudyGroup." },
+        "groupMemberUids": { "type": "array", "description": "Denormalized member UIDs from parent StudyGroup." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on join." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on heartbeat." }
+      },
+      "required": ["userId", "groupId", "displayName", "subjectTag", "focusing", "focusStartedAtMs", "targetMinutes", "streakDays", "publicGroup", "groupMemberUids", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Aggregated focus minutes and streak ranking entry for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated UID of the student." },
+        "displayName": { "type": "string", "description": "Display name on leaderboard." },
+        "examTag": { "type": "string", "description": "Target exam tag." },
+        "dailyMinutes": { "type": "integer", "description": "Focused minutes today." },
+        "weeklyMinutes": { "type": "integer", "description": "Focused minutes this week." },
+        "monthlyMinutes": { "type": "integer", "description": "Focused minutes this month." },
+        "streakDays": { "type": "integer", "description": "Current streak in days." },
+        "optedInPublic": { "type": "boolean", "description": "Whether entry is visible on leaderboard." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "examTag", "dailyMinutes", "weeklyMinutes", "monthlyMinutes", "streakDays", "optedInPublic", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Public exam groups and private invite-code study groups."
+    },
+    "/groupInvites/{joinCode}": {
+      "schema": { "$ref": "#/entities/GroupInvite" },
+      "description": "Direct lookup from joinCode to groupId without exposing private group lists."
+    },
+    "/studyGroups/{groupId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/RoomMember" },
+      "description": "Live study presence and subject tag inside a focus room."
+    },
+    "/leaderboardEntries/{entryUid}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global and exam-filtered focus-hour rankings."
+    }
+  }
+}
