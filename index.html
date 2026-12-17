@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0F14" />
+  <title>FLYING — Download Android APK</title>
+  <meta name="description" content="Download FLYING for Android. Calm focus timer, app & shorts blocker, study mode, and desk stamps." />
+  <link rel="icon" type="image/png" href="./assets/flying-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/flying-logo.png" />
+  <style>
+    :root {
+      --bg: #0D0F14;
+      --surface: #161A23;
+      --surface-elevated: #1E2430;
+      --hairline: #283041;
+      --text: #F4F6FA;
+      --text-muted: #9BA5B8;
+      --amber: #F59E0B;
+      --amber-hover: #FBBF24;
+      --on-amber: #1A1204;
+      --emerald: #10B981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(640px circle at 50% -10%, rgba(245, 158, 11, 0.13), transparent 65%),
+        radial-gradient(520px circle at 100% 100%, rgba(16, 185, 129, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card,
+    .steps-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .app-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 36ch;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--hairline);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+    }
+
+    .pill.ready {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      min-height: 52px;
+      width: 100%;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--on-amber);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--hairline);
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 48px;
+    }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FDE68A;
+      font-size: 0.86rem;
+      text-align: center;
+      display: none;
+    }
+
+    .status-toast.visible {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+
+    .step-text span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 4px 8px;
+    }
+
+    @media (max-width: 360px) {
+      .secondary-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero-card" aria-label="FLYING Android App Download">
+      <div class="brand-header">
+        <div class="logo-badge">
+          <img src="./assets/flying-logo.png" alt="FLYING logo" />
+        </div>
+        <h1 class="app-title">FLYING</h1>
+        <p class="subtitle">
+          Focus timer, distraction shield, study mode, and daily study companion for Android.
+        </p>
+        <div class="meta-row">
+          <span class="pill ready">Ready to Install</span>
+          <span class="pill">v1.0 • Android 7.0+</span>
+          <span class="pill" id="apkSizePill">FLYING.apk • 26.1 MB</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a
+          id="downloadBtn"
+          class="btn-primary"
+          href="./FLYING.apk"
+          download="FLYING.apk"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download FLYING.apk</span>
+        </a>
+
+        <div class="secondary-row">
+          <button type="button" id="shareBtn" class="btn-secondary">
+            Share Link
+          </button>
+          <a id="releasesLink" class="btn-secondary" href="./FLYING.apk" download="FLYING.apk">
+            Direct Mirror
+          </a>
+        </div>
+      </div>
+
+      <div id="statusToast" class="status-toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="steps-card" aria-label="Android Installation Steps">
+      <h2 class="section-title">How to Install on Your Phone</h2>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Tap "Download FLYING.apk" above</strong>
+            <span>Save the APK file directly to your Android phone's Downloads folder.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Open the downloaded APK file</strong>
+            <span>Tap the download notification or open your phone's Files app and select FLYING.apk.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Allow unknown apps &amp; tap Install</strong>
+            <span>If Android prompts for permission, enable "Allow from this source" once, then tap Install to launch FLYING.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Built with Jetpack Compose • Signed Debug APK • Safe to transfer phone-to-phone via Settings inside FLYING.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const statusToast = document.getElementById("statusToast");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const releasesLink = document.getElementById("releasesLink");
+      const apkSizePill = document.getElementById("apkSizePill");
+
+      function showToast(message) {
+        statusToast.textContent = message;
+        statusToast.classList.add("visible");
+      }
+
+      // Detect GitHub Pages URL pattern (<user>.github.io/<repo>/) and link to Releases tab if available
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.replace(".github.io", "");
+        const segments = window.location.pathname.split("/").filter(Boolean);
+        if (segments.length > 0) {
+          releasesLink.href = "https://github.com/" + owner + "/" + segments[0] + "/releases";
+          releasesLink.removeAttribute("download");
+          releasesLink.target = "_blank";
+          releasesLink.rel = "noopener";
+          releasesLink.textContent = "GitHub Releases";
+        }
+      }
+
+      // Check actual hosted APK size via HEAD request when available
+      fetch("./FLYING.apk", { method: "HEAD" })
+        .then(function (res) {
+          if (res.ok) {
+            const bytes = Number(res.headers.get("content-length"));
+            if (bytes > 0) {
+              const mb = (bytes / (1024 * 1024)).toFixed(1);
+              apkSizePill.textContent = "FLYING.apk • " + mb + " MB";
+            }
+          }
+        })
+        .catch(function () {});
+
+      downloadBtn.addEventListener("click", function () {
+        showToast("Downloading FLYING.apk — open it from your browser Downloads once finished.");
+      });
+
+      shareBtn.addEventListener("click", async function () {
+        const shareData = {
+          title: "FLYING Android App",
+          text: "Download FLYING for Android directly from this page:",
+          url: window.location.href
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("Download page link copied! Open it on your phone.");
+        } catch (err) {
+          showToast("Copy this URL from your address bar: " + window.location.href);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
